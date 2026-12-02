@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-07",
+    "title": "Joined DSAI Lab as Research Intern",
+    "description": "Started working as a Research Intern at the Data Science and Artificial Intelligence (DSAI) Lab.",
+    "category": "Research",
+    "link": null,
+    "featured": true
+  },
+  {
+    "date": "2026-06",
+    "title": "Launched Noesis Frameworks",
+    "description": "Founded Noesis Frameworks (noesisframeworks.com) to build local-first, task-specific computer vision, OCR, and dual-process cognitive AI systems.",
+    "category": "Venture",
+    "link": "https://noesisframeworks.com",
+    "featured": true
+  },
+  {
     "date": "2026-06-21",
     "title": "Presented Automated Hydroponics AI at STEAM Design Exhibition 2026",
     "description": "Exhibited the Automated Hydroponics AI system at the STEAM Design Exhibition and received a certificate of appreciation from Hon. Minister Mahabir Pun.",

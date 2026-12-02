@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-07",
+    "title": "Research Intern — DSAI Lab",
+    "description": "Joined the Data Science and Artificial Intelligence (DSAI) Lab as a Research Intern.",
+    "type": "research",
+    "icon": "Star"
+  },
+  {
+    "date": "2026-06",
+    "title": "Founded Noesis Frameworks",
+    "description": "Started Noesis Frameworks (noesisframeworks.com) focusing on local-first, task-specific AI, OCR, and cognitive architectures.",
+    "type": "milestone",
+    "icon": "Award"
+  },
+  {
     "date": "2025-06",
     "title": "President — KUAIC",
     "description": "Elected as President of Kathmandu University AI Club, leading workshops, research reading groups, and industry collaborations.",

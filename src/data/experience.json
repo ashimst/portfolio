@@ -1,5 +1,32 @@
 [
   {
+    "id": "exp-dsai",
+    "title": "Research Intern",
+    "organization": "DSAI Lab",
+    "location": "Kathmandu University",
+    "startDate": "2026-07",
+    "endDate": "Present",
+    "description": "Conducting applied AI research at the Data Science and Artificial Intelligence (DSAI) Lab.",
+    "highlights": [
+      "Researching computer vision, OCR, and reinforcement learning systems",
+      "Collaborating on academic publications and real-world AI deployments"
+    ]
+  },
+  {
+    "id": "exp-noesis",
+    "title": "Founder",
+    "organization": "Noesis Frameworks",
+    "location": "Nepal",
+    "startDate": "2026-01",
+    "endDate": "Present",
+    "description": "Building local-first, task-specific computer vision, OCR, and dual-process cognitive AI systems designed to run on standard hardware without external cloud APIs (noesisframeworks.com).",
+    "highlights": [
+      "Architected compact (<3B parameter) local models for strict data-isolation workflows",
+      "Developed structured document & low-resource script OCR pipelines (Devanagari/Nepali)",
+      "Built REROUTE, a dual-process cognitive architecture combining deterministic reflexes with deliberative reasoning"
+    ]
+  },
+  {
     "id": "exp-1",
     "title": "President",
     "organization": "Kathmandu University AI Club (KUAIC)",

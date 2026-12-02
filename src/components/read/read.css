@@ -1,0 +1,163 @@
+/* Read-mode surfaces: research, publications, notes, CV.
+   Only tokens from index.css; nothing here introduces a new colour. */
+
+/* ---- Small pill control (secondary actions inside lists) ---- */
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 520;
+  line-height: 1;
+  white-space: nowrap;
+  transition: border-color 0.18s var(--ease-out), color 0.18s var(--ease-out), background-color 0.18s var(--ease-out), transform 0.12s var(--ease-out);
+}
+.pill-btn:active { transform: scale(0.97); }
+.pill-btn svg { flex: none; transition: transform 0.2s var(--ease-out); }
+.pill-btn[aria-pressed="true"] {
+  background: var(--color-text-primary);
+  border-color: var(--color-text-primary);
+  color: var(--color-surface);
+}
+@media (hover: hover) {
+  .pill-btn:hover { border-color: var(--color-border-strong); color: var(--color-text-primary); }
+  .pill-btn[aria-pressed="true"]:hover { color: var(--color-surface); }
+  .pill-btn:hover svg[data-nudge] { transform: translateX(3px); }
+}
+.pill-btn__count { font-family: var(--font-mono); font-size: 0.78rem; opacity: 0.7; font-variant-numeric: tabular-nums; }
+
+/* ---- Status chip ---- */
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 26px;
+  padding: 0 0.7rem;
+  border-radius: var(--radius-control);
+  border: 1px dashed var(--color-border-strong);
+  color: var(--color-text-secondary);
+  font-size: 0.78rem;
+  font-weight: 560;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+.status-chip__dot { width: 6px; height: 6px; border-radius: 999px; border: 1.5px solid currentColor; }
+.status-chip--live {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  background: var(--color-accent-subtle);
+  color: var(--color-text-primary);
+}
+.status-chip--live .status-chip__dot { background: var(--color-accent); border-color: var(--color-accent); }
+
+/* ---- Inline arrow links in lists ---- */
+.read-link { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; color: var(--color-text-primary); }
+.read-link svg { flex: none; color: var(--color-accent); transition: transform 0.2s var(--ease-out); }
+@media (hover: hover) { .read-link:hover svg { transform: translateX(3px); } }
+
+/* ---- Markdown extras (MarkdownRenderer) ---- */
+.prose { text-wrap: pretty; }
+.prose :where(h2, h3, h4) { position: relative; scroll-margin-top: 7rem; font-family: var(--font-display); }
+.prose h2 { font-size: clamp(1.5rem, 2.4vw, 1.85rem); letter-spacing: -0.025em; }
+.prose h3 { font-size: clamp(1.22rem, 1.8vw, 1.4rem); letter-spacing: -0.02em; }
+.prose > :first-child { margin-top: 0; }
+.heading-anchor {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6em;
+  height: 1.6em;
+  margin-left: 0.25em;
+  vertical-align: middle;
+  border-radius: 8px;
+  color: var(--color-text-tertiary);
+  opacity: 0;
+  transition: opacity 0.18s var(--ease-out), color 0.18s var(--ease-out);
+}
+.heading-anchor:focus-visible { opacity: 1; }
+@media (hover: hover) {
+  .prose :where(h2, h3, h4):hover .heading-anchor { opacity: 1; }
+  .heading-anchor:hover { color: var(--color-accent); }
+}
+
+.prose .code-block {
+  margin: 1.8em 0;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface-alt);
+  overflow: hidden;
+}
+.prose .code-block__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 0.35rem 0 1.1rem;
+  min-height: 44px;
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-tertiary);
+}
+.prose .code-block pre { margin: 0; border: 0; border-radius: 0; background: transparent; }
+.prose .code-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 520;
+  color: var(--color-text-secondary);
+  transition: color 0.18s var(--ease-out), background-color 0.18s var(--ease-out), transform 0.12s var(--ease-out);
+}
+.prose .code-copy:active { transform: scale(0.97); }
+@media (hover: hover) { .prose .code-copy:hover { color: var(--color-text-primary); background: rgb(var(--particle) / 0.06); } }
+
+.prose .table-wrap { margin: 1.8em 0; overflow-x: auto; border-top: 1px solid var(--color-border-strong); }
+.prose .table-wrap table { margin: 0; min-width: 32rem; }
+.prose th { font-size: 0.8rem; font-weight: 600; color: var(--color-text-tertiary); }
+.prose td:first-child { color: var(--color-text-primary); }
+
+.prose img { height: auto; }
+.prose a { text-decoration-thickness: 1px; transition: text-decoration-color 0.18s var(--ease-out); }
+@media (hover: hover) { .prose a:hover { text-decoration-color: currentColor; } }
+.prose ul ul, .prose ol ul { margin-top: 0.35em; margin-bottom: 0.35em; }
+
+/* TeX shown as readable math without a math engine: symbols mapped, sub/superscripts set. */
+.math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Times New Roman", serif; font-size: 1.08em; color: var(--color-text-primary); white-space: nowrap; }
+.math sub, .math sup { font-size: 0.72em; line-height: 0; }
+.prose .math-block {
+  margin: 1.6em 0;
+  padding: 1.1em 1.2em;
+  overflow-x: auto;
+  text-align: center;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+.prose .math-block .math { font-size: 1.2em; }
+
+/* ---- Contents rail (NoteDetail) ---- */
+.toc-link {
+  display: block;
+  padding: 0.4rem 0 0.4rem 0.85rem;
+  border-left: 1px solid var(--color-border);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--color-text-tertiary);
+  transition: color 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
+}
+.toc-link[data-depth="3"] { padding-left: 1.6rem; }
+.toc-link[aria-current="true"] { color: var(--color-text-primary); border-left-color: var(--color-accent); }
+@media (hover: hover) { .toc-link:hover { color: var(--color-text-primary); } }
+
+/* A whole row is one link: hovering anywhere draws the title's underline. */
+@media (hover: hover) {
+  .read-row:hover .link-underline { background-size: 100% 1px; }
+}

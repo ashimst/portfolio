@@ -1,21 +1,41 @@
-const statusStyles = {
-  Active: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  Completed: 'bg-neutral-100 text-neutral-600 border-neutral-200',
-  Paused: 'bg-amber-50 text-amber-700 border-amber-200',
-  Published: 'bg-neutral-100 text-neutral-600 border-neutral-200',
-  Submitted: 'bg-blue-50 text-blue-700 border-blue-200',
-  'Under Review': 'bg-violet-50 text-violet-700 border-violet-200',
-  Accepted: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  'Working Paper': 'bg-orange-50 text-orange-700 border-orange-200',
-  'In Preparation': 'bg-amber-50 text-amber-700 border-amber-200',
+// Status shown as its real words, with a dot that says how far along it is:
+// alpenglow = moving now, ring = under review, solid ink = done, hollow = being written.
+const KIND = {
+  'Active Development': 'live',
+  Development: 'live',
+  Active: 'live',
+  Prototype: 'live',
+  'Submitted to NeurIPS': 'review',
+  Submitted: 'review',
+  'Under Review': 'review',
+  Accepted: 'done',
+  Completed: 'done',
+  Published: 'done',
+  Research: 'draft',
+  'In Preparation': 'draft',
+  'Working Paper': 'draft',
+  Paused: 'draft',
 };
 
-export default function StatusBadge({ status }) {
-  const style = statusStyles[status] || 'bg-neutral-100 text-neutral-600 border-neutral-200';
+const DOT = {
+  live: 'bg-accent',
+  review: 'border-[1.5px] border-accent',
+  done: 'bg-text-secondary',
+  draft: 'border-[1.5px] border-text-tertiary',
+};
 
+// Same stage, same words everywhere.
+const LABEL = { Development: 'Active Development', Active: 'Active Development' };
+
+export default function StatusBadge({ status, className = '' }) {
+  if (!status) return null;
+  const kind = KIND[status] ?? (/submit|review/i.test(status) ? 'review' : 'draft');
   return (
-    <span className={`inline-flex items-center text-[11px] font-medium px-2 py-0.5 rounded border ${style}`}>
-      {status}
+    <span
+      className={`inline-flex h-7 items-center gap-2 whitespace-nowrap rounded-full border border-border bg-surface/70 px-2.5 text-[12.5px] font-medium leading-none text-text-secondary ${className}`}
+    >
+      <span aria-hidden className={`h-[7px] w-[7px] shrink-0 rounded-full ${DOT[kind]}`} />
+      {LABEL[status] ?? status}
     </span>
   );
 }

@@ -1,0 +1,72 @@
+/* Printing the CV page gives a clean one-column document.
+   Every rule is scoped to a document that contains .cv-page, because this
+   stylesheet stays loaded after the visitor navigates elsewhere. */
+
+@media print {
+  @page { size: A4; margin: 16mm 16mm 18mm; }
+
+  html:has(.cv-page),
+  html.dark:has(.cv-page) {
+    --color-surface: #ffffff;
+    --color-surface-alt: #ffffff;
+    --color-border: #d4d4d4;
+    --color-border-strong: #a3a3a3;
+    --color-text-primary: #000000;
+    --color-text-secondary: #222222;
+    --color-text-tertiary: #555555;
+    --color-accent: #000000;
+    --color-accent-subtle: transparent;
+    color-scheme: light;
+    background: #fff !important;
+    font-size: 10.5pt;
+  }
+
+  html:has(.cv-page) body { background: #fff !important; color: #000; }
+
+  /* Site chrome, decoration and screen-only controls */
+  body:has(.cv-page) header,
+  body:has(.cv-page) footer,
+  body:has(.cv-page) nav,
+  body:has(.cv-page) canvas,
+  body:has(.cv-page) a[href="#main"],
+  .cv-page [aria-hidden="true"].pointer-events-none,
+  .cv-page .read-ridge,
+  .cv-page .btn,
+  .cv-page .cv-screen-only { display: none !important; }
+
+  /* Undo the route transition's transform/filter so nothing prints blurred or offset */
+  body:has(.cv-page) main { transform: none !important; filter: none !important; opacity: 1 !important; }
+
+  .cv-page .glass { background: none !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+
+  /* One column, document widths */
+  .cv-page .max-w-\[1320px\] { max-width: none !important; padding-left: 0 !important; padding-right: 0 !important; }
+  .cv-page .read-masthead > div { padding-top: 0 !important; padding-bottom: 6mm !important; }
+  .cv-page h1 { font-size: 26pt !important; line-height: 1 !important; max-width: none !important; }
+  .cv-page .read-masthead p { font-size: 11pt !important; margin-top: 3mm !important; }
+
+  .cv-page .cv-contacts { margin-top: 3mm !important; gap: 0 6mm !important; font-size: 9.5pt !important; }
+  .cv-page .cv-contacts a { min-height: 0 !important; color: #000 !important; }
+  .cv-page .cv-contacts a[data-print-url]::after { content: " · " attr(data-print-url); color: #555; }
+  .cv-page .cv-contacts a[href^="mailto:"]::after { content: none; }
+
+  .cv-page .cv-section {
+    display: block !important;
+    padding: 5mm 0 !important;
+    break-inside: auto;
+  }
+  .cv-page .cv-section > h2 {
+    font-size: 13pt !important;
+    margin-bottom: 3mm;
+    break-after: avoid;
+  }
+  .cv-page .cv-section > div { max-width: none !important; }
+  .cv-page .cv-entry { padding: 3mm 0 !important; break-inside: avoid; }
+  .cv-page h3 { font-size: 11.5pt !important; }
+  .cv-page p, .cv-page li, .cv-page dd, .cv-page dt { font-size: 10pt !important; line-height: 1.45 !important; }
+  .cv-page a { color: inherit !important; text-decoration: none !important; min-height: 0 !important; padding: 0 !important; }
+  .cv-page .link-underline { background: none !important; }
+  .cv-page .status-chip { height: auto; padding: 0 2mm; border: 0.6pt solid #777 !important; background: none !important; color: #000 !important; }
+  .cv-page .status-chip__dot { display: none; }
+  .cv-page li::before { background: #000 !important; }
+}

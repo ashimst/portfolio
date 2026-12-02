@@ -1,49 +1,32 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, FolderOpen } from 'lucide-react';
+import ProjectVisual from './visuals/ProjectVisual';
 import StatusBadge from './StatusBadge';
-import TagList from './TagList';
 
-export default function ProjectCard({ project }) {
+// The work leads: the figure or photograph is the card; type sits under it, no box.
+export default function ProjectCard({ project, className = '' }) {
   return (
     <Link
       to={`/projects/${project.slug}`}
-      className="group block border border-border rounded-lg overflow-hidden hover:border-border-strong transition-all duration-200"
+      className={`group block rounded-[16px] transition-transform duration-200 ease-[var(--ease-out)] hover:-translate-y-0.5 ${className}`}
     >
-      {/* Hero area */}
-      <div className="aspect-video bg-surface-alt flex items-center justify-center border-b border-border">
-        {project.heroImage ? (
-          <img
-            src={project.heroImage}
-            alt={project.title}
-            className="w-full h-full object-cover"
-            loading="lazy"
-          />
-        ) : (
-          <FolderOpen size={28} className="text-text-tertiary/40" />
-        )}
+      <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] border border-border bg-surface-alt">
+        <div className="h-full w-full transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-[1.03]">
+          <ProjectVisual project={project} />
+        </div>
+        {/* solid chip: blurred glass over a white poster drops the label to ~1.5:1 */}
+        <span className="absolute bottom-3 left-3 rounded-full border border-border bg-surface/95 shadow-sm">
+          <StatusBadge status={project.status} className="!border-0 !bg-transparent !text-text-primary" />
+        </span>
       </div>
-
-      {/* Content */}
-      <div className="p-4 sm:p-5 space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-xs text-text-tertiary">{project.year}</span>
-          <StatusBadge status={project.status} />
+      <div className="px-1 pt-4">
+        <div className="flex items-baseline justify-between gap-4">
+          <h3 className="font-display text-[1.4rem] font-[650] leading-[1.1] tracking-[-0.025em] text-text-primary">
+            {project.title}
+          </h3>
+          <span className="shrink-0 font-mono text-[13px] text-text-tertiary tabular">{project.year}</span>
         </div>
-
-        <h3 className="text-sm font-semibold text-text-primary leading-snug group-hover:underline underline-offset-2">
-          {project.title}
-        </h3>
-
-        <p className="text-xs text-text-secondary leading-relaxed line-clamp-2">
-          {project.shortDescription}
-        </p>
-
-        <TagList tags={project.tags?.slice(0, 3)} />
-
-        <div className="flex items-center gap-1 text-xs text-text-tertiary group-hover:text-text-primary transition-colors pt-1">
-          <span>Read more</span>
-          <ArrowRight size={12} className="group-hover:translate-x-0.5 transition-transform" />
-        </div>
+        <p className="mt-1.5 line-clamp-2 text-[15px] leading-[1.5] text-text-secondary">{project.subtitle}</p>
+        <p className="mt-2 text-[13px] text-text-tertiary">{project.category}</p>
       </div>
     </Link>
   );

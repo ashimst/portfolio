@@ -1,4 +1,7 @@
-import * as LucideIcons from 'lucide-react';
+// Named imports only: a namespace import pulls every lucide icon into the bundle.
+import { Award, BookOpen, Bot, Brain, Cpu, Eye, FileText, FlaskConical, FolderOpen, GraduationCap, Home, Leaf, Mail, Network, Star, Trophy } from 'lucide-react';
+
+const LucideIcons = { Award, BookOpen, Bot, Brain, Cpu, Eye, FileText, FlaskConical, FolderOpen, GraduationCap, Home, Leaf, Mail, Network, Star, Trophy };
 
 export function Github({ size = 16, className = "" }) {
   return (

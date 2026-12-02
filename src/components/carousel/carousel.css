@@ -1,0 +1,147 @@
+/* Cylinder carousel. Only transform and opacity move; the blur radius never does. */
+
+.cyl-stage {
+  position: relative;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  perspective-origin: 50% 50%;
+  overflow: hidden; /* the ring must never add page scroll */
+  /* Faces fade into the dark at the edges instead of being cut by the wrap. */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.cyl-stage[data-dragging] { cursor: grabbing; }
+
+/* Something alive behind the glass: a horizon glow and a dotted field that
+   drifts with the rotation, so the blur visibly works as the ring turns. */
+.cyl-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cyl-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(1180px, 130%);
+  height: 78%;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(closest-side, rgb(var(--horizon) / calc(var(--horizon-strength) * 2.1)), rgb(var(--horizon) / calc(var(--horizon-strength) * 0.7)) 48%, transparent 100%);
+}
+.cyl-dots {
+  position: absolute;
+  inset: 0 -24px;
+  background-image: radial-gradient(circle at center, rgb(var(--particle) / 0.34) 1.1px, transparent 1.7px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 46% 34% at 50% 52%, #000 10%, transparent 100%);
+  mask-image: radial-gradient(ellipse 46% 34% at 50% 52%, #000 10%, transparent 100%);
+  will-change: transform;
+}
+.cyl-floor {
+  position: absolute;
+  left: 50%;
+  height: 46px;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgb(11 13 16 / 0.22), transparent);
+  pointer-events: none;
+}
+.dark .cyl-floor { background: radial-gradient(closest-side, rgb(0 0 0 / 0.7), transparent); }
+
+.cyl-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.cyl-slot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.cyl-face {
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.cyl-face--solid {
+  background: var(--glass-noise), var(--glass-fill-solid);
+  border: 1px solid var(--glass-border);
+  border-bottom-color: var(--glass-border-low);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+}
+.cyl-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: inherit;
+  color: inherit;
+  -webkit-user-drag: none;
+}
+.cyl-link:focus-visible { border-radius: var(--radius-glass); }
+
+/* Visual: inset in the face, image radius per the system. */
+.cyl-visual {
+  position: relative;
+  flex: none;
+  height: 58%;
+  margin: 8px 8px 0;
+  overflow: hidden;
+  border-radius: 13px;
+  background: var(--color-surface-alt);
+}
+.cyl-visual--grid { height: auto; aspect-ratio: 16 / 10; }
+/* the picture fills the reserved box; a tall poster's intrinsic height can't stretch it */
+.cyl-visual > * { position: absolute; inset: 0; }
+.cyl-visual img { -webkit-user-drag: none; pointer-events: none; }
+
+.cyl-live-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 3px rgb(var(--horizon) / 0.18);
+}
+
+.cyl-arrow { transition: transform 0.2s var(--ease-out), opacity 0.18s var(--ease-out); }
+
+/* Grid: the same faces on a near-solid fill. */
+.cyl-grid-card {
+  border-radius: var(--radius-glass);
+  background: var(--glass-noise), var(--glass-fill-solid);
+  border: 1px solid var(--glass-border);
+  border-bottom-color: var(--glass-border-low);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+  transition: transform 0.26s var(--ease-out), border-color 0.18s var(--ease-out);
+}
+.cyl-grid-card .cyl-visual + div { min-height: 8.25rem; }
+.cyl-grid-card:active { transform: scale(0.985); }
+
+/* Pill controls */
+.cyl-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border-radius: 999px;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  transition: background-color 0.18s var(--ease-out), transform 0.12s var(--ease-out);
+}
+.cyl-pill-btn:active { transform: scale(0.97); }
+
+@media (hover: hover) and (pointer: fine) {
+  .cyl-pill-btn:hover { background-color: rgb(var(--particle) / 0.08); }
+  .cyl-grid-card:hover { transform: translateY(-2px); border-color: var(--color-border-strong); }
+  .cyl-grid-card:hover .cyl-arrow,
+  .cyl-face[data-front] .cyl-link:hover .cyl-arrow { transform: translate(2px, -2px); }
+}
